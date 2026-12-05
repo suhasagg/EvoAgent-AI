@@ -1,0 +1,167 @@
+{
+  "name": "synthetic extraction demo",
+  "train": [
+    {
+      "task": {
+        "field": "email",
+        "text": "header\nEMAIL=train@example.test\nfooter"
+      },
+      "expected": "train@example.test",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "id",
+        "text": "header\nID=A-12\nfooter"
+      },
+      "expected": "A-12",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "status",
+        "text": "header\nSTATUS=ready\nfooter"
+      },
+      "expected": "ready",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "region",
+        "text": "header\nREGION=north\nfooter"
+      },
+      "expected": "north",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "email",
+        "text": "header\nEMAIL=train@example.test-2\nfooter"
+      },
+      "expected": "train@example.test-2",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "id",
+        "text": "header\nID=A-12-2\nfooter"
+      },
+      "expected": "A-12-2",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "status",
+        "text": "header\nSTATUS=ready-2\nfooter"
+      },
+      "expected": "ready-2",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "region",
+        "text": "header\nREGION=north-2\nfooter"
+      },
+      "expected": "north-2",
+      "group": "records"
+    }
+  ],
+  "holdout": [
+    {
+      "task": {
+        "field": "email",
+        "text": "context 0\nEMAIL=held-0\nend"
+      },
+      "expected": "held-0",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "ticket",
+        "text": "context 1\nTICKET=held-1\nend"
+      },
+      "expected": "held-1",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "state",
+        "text": "context 2\nSTATE=held-2\nend"
+      },
+      "expected": "held-2",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "zone",
+        "text": "reference: absent-3\nother=missing"
+      },
+      "expected": null,
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "email",
+        "text": "context 4\nEMAIL=held-4\nend"
+      },
+      "expected": "held-4",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "ticket",
+        "text": "context 5\nTICKET=held-5\nend"
+      },
+      "expected": "held-5",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "state",
+        "text": "context 6\nSTATE=held-6\nend"
+      },
+      "expected": "held-6",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "zone",
+        "text": "context 7\nZONE=held-7\nend"
+      },
+      "expected": "held-7",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "email",
+        "text": "context 8\nEMAIL=held-8\nend"
+      },
+      "expected": "held-8",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "ticket",
+        "text": "reference: absent-9\nother=missing"
+      },
+      "expected": null,
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "state",
+        "text": "context 10\nSTATE=held-10\nend"
+      },
+      "expected": "held-10",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "zone",
+        "text": "context 11\nZONE=held-11\nend"
+      },
+      "expected": "held-11",
+      "group": "records"
+    }
+  ]
+}

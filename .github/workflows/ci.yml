@@ -1,0 +1,19 @@
+name: Evolution tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[test]'
+      - run: python -m compileall -q evoagent tests examples
+      - run: pytest -q
+      - run: EVO_DB=/tmp/evo-demo.db python examples/demo.py
+      - run: docker build -t evoagent-ci .
