@@ -64,6 +64,38 @@
       },
       "expected": "north-2",
       "group": "records"
+    },
+    {
+      "task": {
+        "field": "email",
+        "text": "email: baseline-train-0"
+      },
+      "expected": "baseline-train-0",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "id",
+        "text": "id: baseline-train-1"
+      },
+      "expected": "baseline-train-1",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "status",
+        "text": "status: baseline-train-2"
+      },
+      "expected": "baseline-train-2",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "region",
+        "text": "region: baseline-train-3"
+      },
+      "expected": "baseline-train-3",
+      "group": "records"
     }
   ],
   "holdout": [
@@ -161,6 +193,38 @@
         "text": "context 11\nZONE=held-11\nend"
       },
       "expected": "held-11",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "email",
+        "text": "email: baseline-held-0"
+      },
+      "expected": "baseline-held-0",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "id",
+        "text": "id: baseline-held-1"
+      },
+      "expected": "baseline-held-1",
+      "group": "records"
+    },
+    {
+      "task": {
+        "field": "status",
+        "text": "status: baseline-held-2"
+      },
+      "expected": "baseline-held-2",
+      "group": "messages"
+    },
+    {
+      "task": {
+        "field": "region",
+        "text": "region: baseline-held-3"
+      },
+      "expected": "baseline-held-3",
       "group": "records"
     }
   ]

@@ -16,7 +16,7 @@ Static agents repeat failure patterns. EvoAgent records trajectories, preserves 
 | Experience memory | Persisted trajectories and operator-labelled feedback |
 | Skill discovery | Exhaustive search over 360 bounded configurations |
 | Model-assisted evolution | Optional OpenAI-compatible JSON skill proposer using development data |
-| Evaluation | Paired exact-match accuracy, abstention errors, slice-level checks |
+| Evaluation | Paired exact-match accuracy, abstention errors, slice-level and paired regression checks |
 | Leakage defense | Exact task fingerprints, split overlap prevention, single-use holdout |
 | Governance | Operator approval, compare-and-swap promotion and rollback |
 | Observability | Audit events and per-tenant metrics |
@@ -49,7 +49,7 @@ Serving and learning are distinct. The live agent reads the active version, plan
 
 ![Memory](docs/graphics/memory.svg)
 
-Each episode stores task, output, trace, version and creation time. Operators attach immutable expected outcomes. Labelled development memory can be supplied to the model proposer; deterministic search uses the registered training examples. A protected holdout instance cannot be labelled into development memory.
+Each episode stores task, output, trace, version and creation time. Operators attach immutable expected outcomes. Labelled development memory is merged into training with curated examples taking precedence over duplicate feedback, and can also be supplied to the model proposer. A protected holdout instance cannot be labelled into development memory.
 
 ### Candidate discovery
 
@@ -73,6 +73,7 @@ The same held-out examples evaluate both active and candidate skills. Promotion 
 - At least five percentage points improvement in exact-match accuracy.
 - No increased false positives on examples where abstention is expected.
 - No decrease in correct count in any evaluation group.
+- No previously correct held-out instance may become incorrect.
 - A fresh protected dataset, with exact-instance overlap checks.
 
 These are deterministic empirical checks, not statistical confidence or guarantees about novel domains. The committed demo dataset is public synthetic data and is not an independent benchmark.

@@ -6,9 +6,9 @@ The serving agent is a small deterministic planner/observer/verifier for bounded
 
 An operator registers an immutable dataset containing development and protected holdout examples. Exact task fingerprints must be disjoint; earlier protected tasks cannot be reused as development examples or feedback. Registration also requires multiple evaluation slices and abstention cases. The operator must still ensure semantic independence and realistic distributions.
 
-The search proposer enumerates 360 configurations (15 nonempty separator subsets × 8 flag combinations × 3 duplicate policies) and selects a candidate using only development accuracy and false positives. The alternative model proposer sees only development failures and labelled development episodes, returning one typed skill. Both must improve development accuracy before evaluation.
+The search proposer enumerates 360 configurations (15 nonempty separator subsets × 8 flag combinations × 3 duplicate policies) and selects a candidate using only development accuracy and false positives. Recent labelled experience is merged into the training pool, with curated data taking precedence and exact duplicates excluded. The alternative model proposer sees only development failures and labelled development episodes, returning one typed skill. Both must improve development accuracy before evaluation.
 
-The held-out evaluator scores a single selected candidate against the same active baseline on identical cases. The gate requires at least five percentage points of absolute improvement, no increase in false positives on abstention examples, and no reduction in correct counts in any slice. This is an empirical gate, not statistical significance or formal safety proof.
+The held-out evaluator scores a single selected candidate against the same active baseline on identical cases. The gate requires at least five percentage points of absolute improvement, no increase in false positives on abstention examples, and no reduction in correct counts in any slice, and zero regressions on previously correct paired examples. This is an empirical gate, not statistical significance or formal safety proof.
 
 ## Registry and concurrency
 

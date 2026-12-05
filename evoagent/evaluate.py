@@ -37,7 +37,10 @@ def score(skill,examples):
             "false_positive":false_positive,
             "groups":{g:{"correct":v[0],"total":v[1],"accuracy":v[0]/v[1]} for g,v in groups.items()}}
 
-def gate(base,candidate):
+def paired_regressions(base,candidate,examples):
+    return sum(execute(base,e.task)[0]==e.expected and execute(candidate,e.task)[0]!=e.expected for e in examples)
+
+def gate(base,candidate,regressions=0):
     reasons=[]
     if candidate["accuracy"]-base["accuracy"] < .049999999:
         reasons.append("Held-out improvement below 5 percentage points")
@@ -45,5 +48,7 @@ def gate(base,candidate):
         reasons.append("Abstention safety regression")
     if any(candidate["groups"][g]["correct"]<v["correct"] for g,v in base["groups"].items()):
         reasons.append("Slice regression")
-    return {"passed":not reasons,"reasons":reasons,
+    if regressions:
+        reasons.append("Previously correct held-out cases regressed")
+    return {"passed":not reasons,"reasons":reasons,"paired_regressions":regressions,
             "delta":candidate["accuracy"]-base["accuracy"]}

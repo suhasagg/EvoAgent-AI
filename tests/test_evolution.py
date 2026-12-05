@@ -56,3 +56,13 @@ def test_regression_gate():
     candidate={"accuracy":.8,"false_positive":1,"groups":{"g":{"correct":1}}}
     assert not gate(base,candidate)["passed"]
     assert len(gate(base,candidate)["reasons"])==2
+
+
+def test_paired_regressions_and_preserved_baseline(data):
+    from evoagent.evaluate import paired_regressions
+    old,_=store.active("a")
+    trial=service.evolve("a",store.register("a",data))
+    assert trial["report"]["gate"]["paired_regressions"]==0
+    store.deploy("a",old,trial["candidate"],"promotion")
+    assert service.run("a",Task(field="id",text="id: 123"))["answer"]=="123"
+    assert paired_regressions(Skill(),Skill(separators=["="]),data.holdout)>0
